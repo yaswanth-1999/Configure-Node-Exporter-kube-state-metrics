@@ -1,0 +1,26 @@
+prometheus:
+  prometheusSpec:
+    retention: 7d
+    storageSpec: {}
+
+alertmanager:
+  alertmanagerSpec:
+    storage: {}
+
+grafana:
+  adminUser: admin
+  adminPassword: admin123
+
+  persistence:
+    enabled: false
+
+  service:
+    type: NodePort
+
+# ✅ ADD THIS
+prometheus-node-exporter:
+  enabled: true
+
+# ✅ ADD THIS
+kube-state-metrics:
+  enabled: true
